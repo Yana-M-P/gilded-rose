@@ -1,17 +1,20 @@
 package com.gildedrose;
 
 public final class GildedRose {
-    private final Item[] items;
+    private final Items items;
     private final AgingRules rules;
 
     public GildedRose(Item[] items) {
-        this.items = items;
+        this.items = new Items(items);
         this.rules = AgingRules.standard();
     }
 
     public void updateQuality() {
-        for (Item item : items) {
-            item.age(rules);
-        }
+        items.ageAll(rules);
+    }
+
+    @Override
+    public String toString() {
+        return items.toString();
     }
 }
