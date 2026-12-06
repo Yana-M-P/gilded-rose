@@ -1,21 +1,25 @@
 package com.gildedrose;
 
-public class Item {
-
-    public String name;
-
-    public int sellIn;
-
-    public int quality;
+public final class Item {
+    private final ItemName name;
+    private Freshness freshness;
 
     public Item(String name, int sellIn, int quality) {
-        this.name = name;
-        this.sellIn = sellIn;
-        this.quality = quality;
+        this(new ItemName(name), new Freshness(new SellIn(sellIn), new Quality(quality)));
     }
 
-   @Override
-   public String toString() {
-        return this.name + ", " + this.sellIn + ", " + this.quality;
+    Item(ItemName name, Freshness freshness) {
+        this.name = name;
+        this.freshness = freshness;
+    }
+
+    void age(AgingRules rules) {
+        AgingRule rule = rules.ruleFor(name);
+        freshness = rule.age(freshness);
+    }
+
+    @Override
+    public String toString() {
+        return name + ", " + freshness;
     }
 }
